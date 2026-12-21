@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>方案C · Arco Design Vue 风格 · 诗词总集</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --primary:#165DFF; --primary-hover:#4080FF; --primary-soft:#E8F3FF;
+    --gray-1:#F7F8FA; --gray-2:#F2F3F5; --gray-3:#E5E6EB; --gray-7:#4E5969;
+    --gray-8:#1D2129; --gray-6:#86909C;
+  }
+  body{ font-family:"PingFang SC","Microsoft YaHei",-apple-system,sans-serif;
+    background:var(--gray-1); color:var(--gray-8); font-size:14px; line-height:1.6; }
+  .topbar{ height:56px; background:#fff; display:flex; align-items:center;
+    padding:0 28px; gap:12px; border-bottom:1px solid var(--gray-3); }
+  .logo{ width:28px; height:28px; border-radius:4px; background:var(--primary);
+    color:#fff; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:500; }
+  .brand{ font-size:16px; font-weight:500; }
+  .sep{ width:1px; height:16px; background:var(--gray-3); margin:0 6px; }
+  .crumb{ font-size:13px; color:var(--gray-6); }
+  .topbar .right{ margin-left:auto; display:flex; align-items:center; gap:10px; }
+  .ghost{ height:28px; padding:0 12px; border:1px solid var(--gray-3); border-radius:4px;
+    font-size:13px; color:var(--gray-7); display:flex; align-items:center; background:#fff; }
+  .solid{ height:28px; padding:0 12px; border-radius:4px; background:var(--primary); color:#fff;
+    font-size:13px; display:flex; align-items:center; }
+
+  .wrap{ display:flex; align-items:stretch; }
+
+  .sidebar{ width:196px; flex:none; background:#fff; border-right:1px solid var(--gray-3); padding:16px 10px; }
+  .sidegroup{ font-size:12px; color:var(--gray-6); padding:10px 12px 6px; }
+  .sideitem{ height:36px; border-radius:4px; padding:0 12px; display:flex; align-items:center; gap:8px;
+    font-size:13px; color:var(--gray-7); margin-bottom:2px; }
+  .sideitem.active{ background:var(--primary-soft); color:var(--primary); font-weight:500; }
+  .sideitem .cnt{ margin-left:auto; font-size:11px; color:var(--gray-6); }
+
+  .main{ flex:1; padding:20px 24px 40px; min-width:0; }
+  .searchbar{ background:#fff; border-radius:6px; padding:16px 20px; margin-bottom:12px;
+    display:flex; gap:12px; align-items:center; border:1px solid var(--gray-3); }
+  .input{ flex:1; height:36px; border:1px solid var(--gray-3); border-radius:4px; padding:0 12px;
+    display:flex; align-items:center; gap:8px; font-size:14px; background:#fff; }
+  .input .ph{ color:var(--gray-6); }
+  .input.focus{ border-color:var(--primary); box-shadow:0 0 0 2px rgba(22,93,255,.12); }
+  .btn{ height:36px; padding:0 20px; border-radius:4px; background:var(--primary); color:#fff;
+    display:flex; align-items:center; font-size:14px; }
+  .btn2{ height:36px; padding:0 16px; border-radius:4px; border:1px solid var(--gray-3);
+    color:var(--gray-7); display:flex; align-items:center; font-size:14px; background:#fff; }
+
+  .filters{ background:#fff; border:1px solid var(--gray-3); border-radius:6px;
+    padding:14px 20px; margin-bottom:12px; display:flex; flex-direction:column; gap:10px; }
+  .frow{ display:flex; align-items:center; gap:10px; }
+  .flabel{ font-size:13px; color:var(--gray-6); width:40px; flex:none; }
+  .fchip{ height:26px; padding:0 11px; border-radius:4px; border:1px solid var(--gray-3);
+    background:#fff; color:var(--gray-7); font-size:13px; display:flex; align-items:center; }
+  .fchip.on{ background:var(--primary-soft); border-color:#BEDAFF; color:var(--primary); font-weight:500; }
+  .sel{ height:26px; padding:0 10px; border:1px solid var(--gray-3); border-radius:4px; background:#fff;
+    color:var(--gray-7); font-size:13px; display:flex; align-items:center; gap:20px; }
+
+  .body{ display:grid; grid-template-columns:1fr 372px; gap:12px; align-items:start; }
+
+  .statline{ display:flex; align-items:center; gap:8px; font-size:13px; color:var(--gray-6); margin-bottom:10px; }
+  .statline b{ color:var(--primary); font-weight:500; }
+  .statline .dot{ width:4px; height:4px; border-radius:50%; background:var(--gray-3); }
+
+  .card{ background:#fff; border:1px solid var(--gray-3); border-radius:6px; padding:16px 20px;
+    margin-bottom:10px; display:flex; gap:16px; }
+  .card:hover{ border-color:#BEDAFF; background:#FCFDFF; }
+  .card .leftbar{ width:3px; border-radius:2px; background:var(--gray-3); flex:none; }
+  .card:hover .leftbar{ background:var(--primary); }
+  .card .content{ flex:1; min-width:0; }
+  .ctitle{ display:flex; align-items:center; gap:8px; margin-bottom:6px; }
+  .ctitle h3{ font-size:15px; font-weight:500; font-family:"Songti SC","SimSun",serif; }
+  .badge{ font-size:11px; padding:0 6px; height:18px; line-height:18px; border-radius:2px;
+    background:var(--gray-2); color:var(--gray-6); }
+  .cmeta{ font-size:12px; color:var(--gray-6); display:flex; gap:14px; margin-bottom:8px; }
+  .cmeta .c{ color:var(--primary); }
+  .clines{ font-size:14px; color:var(--gray-7); line-height:1.9;
+    font-family:"Songti SC","SimSun",serif; letter-spacing:.4px; }
+  .ctags{ margin-top:10px; display:flex; gap:6px; flex-wrap:wrap; }
+  .ctags span{ font-size:11px; color:var(--gray-6); background:var(--gray-1);
+    padding:1px 7px; border-radius:2px; }
+  .card .stat{ flex:none; text-align:right; font-size:12px; color:var(--gray-6); }
+  .card .stat b{ display:block; font-size:15px; color:var(--gray-8); font-weight:500; }
+
+  .detail{ background:#fff; border:1px solid var(--gray-3); border-radius:6px; position:sticky; top:12px; }
+  .dhead{ padding:16px 20px; border-bottom:1px solid var(--gray-3); display:flex; align-items:center; gap:8px; }
+  .dhead h2{ font-size:16px; font-weight:500; font-family:"Songti SC","SimSun",serif; }
+  .dhead .x{ margin-left:auto; color:var(--gray-6); font-size:14px; }
+  .dbody{ padding:20px; }
+  .poem{ font-size:15px; line-height:2.1; text-align:center; letter-spacing:1px;
+    font-family:"Songti SC","SimSun",serif; color:var(--gray-8);
+    background:var(--gray-1); border-radius:4px; padding:18px 12px; margin-bottom:18px; }
+  .kv{ display:flex; gap:12px; padding:9px 0; border-bottom:1px dashed var(--gray-3); font-size:13px; }
+  .kv:last-of-type{ border-bottom:none; }
+  .kv .k{ width:64px; flex:none; color:var(--gray-6); }
+  .kv .v{ color:var(--gray-7); flex:1; }
+  .kv .v.mono{ font-family:Consolas,monospace; font-size:12px; word-break:break-all; }
+  .dacts{ display:flex; gap:8px; margin-top:16px; }
+  .dacts .btn, .dacts .btn2{ flex:1; justify-content:center; height:32px; font-size:13px; padding:0; }
+  .note{ font-size:12px; color:var(--gray-6); margin-top:16px; text-align:center; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="logo">诗</div>
+  <div class="brand">诗词总集</div>
+  <div class="sep"></div>
+  <div class="crumb">离线检索 / 结果列表</div>
+  <div class="right"><div class="ghost">导入数据</div><div class="solid">关于</div></div>
+</div>
+
+<div class="wrap">
+  <div class="sidebar">
+    <div class="sidegroup">数据集</div>
+    <div class="sideitem active">全部<span class="cnt">406,422</span></div>
+    <div class="sideitem">全唐诗<span class="cnt">57,607</span></div>
+    <div class="sideitem">全宋诗<span class="cnt">254,240</span></div>
+    <div class="sideitem">御定全唐詩<span class="cnt">49,203</span></div>
+    <div class="sideitem">宋词<span class="cnt">21,050</span></div>
+    <div class="sideitem">元曲<span class="cnt">11,057</span></div>
+    <div class="sideitem">诗经<span class="cnt">305</span></div>
+    <div class="sideitem">楚辞<span class="cnt">17</span></div>
+    <div class="sideitem">论语<span class="cnt">20</span></div>
+    <div class="sidegroup">工具</div>
+    <div class="sideitem">繁简转换</div>
+    <div class="sideitem">作者名录</div>
+    <div class="sideitem">格律校验</div>
+  </div>
+
+  <div class="main">
+    <div class="searchbar">
+      <div class="input focus"><span style="color:#86909C">⌕</span><span>静夜思</span><span style="color:#C9CDD4">| 支持标题 / 作者 / 诗句，繁简互查</span></div>
+      <div class="btn">搜索</div>
+      <div class="btn2">重置</div>
+    </div>
+
+    <div class="filters">
+      <div class="frow">
+        <div class="flabel">集子</div>
+        <div class="fchip">全宋诗</div><div class="fchip on">全唐诗</div><div class="fchip">御定全唐詩</div>
+        <div class="fchip">宋词</div><div class="fchip">元曲</div><div class="fchip">诗经</div><div class="fchip">更多</div>
+      </div>
+      <div class="frow">
+        <div class="flabel">条件</div>
+        <div class="sel">作者：全部 <span>⌄</span></div>
+        <div class="sel">体裁：诗 <span>⌄</span></div>
+        <div class="sel">朝代：唐 <span>⌄</span></div>
+        <div class="sel">排序：相关度 <span>⌄</span></div>
+        <div class="sel">每页：20 <span>⌄</span></div>
+      </div>
+    </div>
+
+    <div class="body">
+      <div>
+        <div class="statline">「静夜思」<b>命中 6 条</b><span class="dot"></span>耗时 18.6 ms<span class="dot"></span>第 1 / 1 页</div>
+
+        <div class="card">
+          <div class="leftbar"></div>
+          <div class="content">
+            <div class="ctitle"><h3>靜夜思</h3><span class="badge">五言绝句</span></div>
+            <div class="cmeta"><span>李白</span><span>唐</span><span class="c">全唐诗</span><span>24 字</span></div>
+            <div class="clines">牀前看月光，疑是地上霜。舉頭望山月，低頭思故鄉。</div>
+            <div class="ctags"><span>唐诗三百首</span><span>思乡</span><span>月亮</span></div>
+          </div>
+          <div class="stat"><b>418,000</b>热度</div>
+        </div>
+
+        <div class="card">
+          <div class="leftbar"></div>
+          <div class="content">
+            <div class="ctitle"><h3>靜夜思</h3><span class="badge">五言绝句</span></div>
+            <div class="cmeta"><span>李白</span><span>唐</span><span class="c">御定全唐詩</span><span>24 字</span></div>
+            <div class="clines">牀前看月光，疑是地上霜。舉頭望山月，低頭思故鄉。</div>
+            <div class="ctags"><span>卷一百六十五</span></div>
+          </div>
+          <div class="stat"><b>96,400</b>热度</div>
+        </div>
+
+        <div class="card">
+          <div class="leftbar"></div>
+          <div class="content">
+            <div class="ctitle"><h3>水調歌頭</h3><span class="badge">词</span></div>
+            <div class="cmeta"><span>蘇軾</span><span>宋</span><span class="c">宋词</span><span>95 字</span></div>
+            <div class="clines">明月幾時有，把酒問青天。不知天上宮闕，今夕是何年……</div>
+            <div class="ctags"><span>宋词三百首</span><span>中秋</span><span>豪放</span></div>
+          </div>
+          <div class="stat"><b>372,000</b>热度</div>
+        </div>
+
+        <div class="card">
+          <div class="leftbar"></div>
+          <div class="content">
+            <div class="ctitle"><h3>關雎</h3><span class="badge">四言诗</span></div>
+            <div class="cmeta"><span>佚名</span><span>先秦</span><span class="c">诗经</span><span>80 字</span></div>
+            <div class="clines">關關雎鳩，在河之洲。窈窕淑女，君子好逑。</div>
+            <div class="ctags"><span>国风·周南</span></div>
+          </div>
+          <div class="stat"><b>218,000</b>热度</div>
+        </div>
+      </div>
+
+      <aside class="detail">
+        <div class="dhead"><h2>靜夜思</h2><span class="badge">全唐诗</span><span class="x">✕</span></div>
+        <div class="dbody">
+          <div class="poem">牀前看月光，疑是地上霜。<br>舉頭望山月，低頭思故鄉。</div>
+          <div class="kv"><div class="k">作者</div><div class="v">李白（701—762）</div></div>
+          <div class="kv"><div class="k">朝代</div><div class="v">唐</div></div>
+          <div class="kv"><div class="k">体裁</div><div class="v">五言绝句 · 24 字</div></div>
+          <div class="kv"><div class="k">平仄</div><div class="v mono">平平仄仄平，平仄仄仄平。仄平仄平仄，平平仄仄平。</div></div>
+          <div class="kv"><div class="k">来源</div><div class="v mono">全唐诗/poet.tang.8000.json</div></div>
+          <div class="dacts"><div class="btn">复制全文</div><div class="btn2">繁简</div></div>
+        </div>
+      </aside>
+    </div>
+    <div class="note">方案C · Arco Design Vue 视觉规范 — 中性灰蓝、左侧数据集导航、卡片分区与克制线条，适合数据密集型后台</div>
+  </div>
+</div>
+</body>
+</html>

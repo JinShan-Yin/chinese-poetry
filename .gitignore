@@ -1,0 +1,6 @@
+.idea
+.pyenv
+__pycache__
+.pytest_cache
+poetry.db
+*.db-journal
